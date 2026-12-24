@@ -1,6 +1,6 @@
 ---
 name: eval-performance
-description: "Diagnose and improve MSBuild project evaluation performance. 中文触发:项目求值慢、编译还没开始就慢、evaluation 耗时高。 USE FOR: builds slow before compilation starts, high evaluation time in binlog analysis, expensive globs walking node_modules/.git/bin/obj, deep import chains (>20 levels), preprocessed output >10K lines, property functions with file I/O, multiple evaluations per project. Covers the 5 evaluation phases, glob optimization via DefaultItemExcludes, import-chain analysis with /pp. DO NOT USE FOR: compilation-time slowness (build-perf-diagnostics), incremental build issues (incremental-build), non-MSBuild systems."
+description: "Diagnose measured MSBuild evaluation cost before targets run. 中文触发:项目求值慢、编译还没开始就慢、evaluation 耗时高。 USE FOR: evaluation-only repeats under global-property variants, expensive node_modules/.git/bin/obj globs, import depth >20, /pp >10K lines, file-I/O property functions, five-phase evaluation. DO NOT USE FOR: duplicate executions (find-repeated-work-within-one-build), execution bottlenecks (build-perf-diagnostics), incremental rebuilds (incremental-build), non-MSBuild systems."
 license: MIT
 ---
 
@@ -32,7 +32,7 @@ smallest, most targeted change; never disable SDK defaults as a first move.
 
 ## MSBuild Evaluation Phases
 
-For a comprehensive overview of MSBuild's evaluation and execution model, see [Build process overview](https://learn.microsoft.com/en-us/visualstudio/msbuild/build-process-overview).
+For a comprehensive overview of MSBuild's evaluation and execution model, see [Build process overview](https://learn.microsoft.com/visualstudio/msbuild/build-process-overview).
 
 1. **Initial properties**: environment variables, global properties, reserved properties
 2. **Imports and property evaluation**: process `<Import>`, evaluate `<PropertyGroup>` top-to-bottom

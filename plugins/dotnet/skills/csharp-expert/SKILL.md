@@ -2,13 +2,12 @@
 name: csharp-expert
 description: >-
   Route C# and .NET requests to the exact installed specialist or smallest dotnet/skills
-  marketplace plugin. 中文触发:C#/.NET 问题路由、该用哪个技能或插件、找不到对口专家。 USE FOR: "which specialist should own
-  this" or "how do I add the skill" requests involving ASP.NET Core endpoints, Blazor, MAUI
-  binding, Windows Forms specialist selection or installation, EF Core queries, test framework
-  migration (NUnit, xUnit, MSTest), framework migration, runtime CPU/allocation evidence,
-  file-based C#, editor/compiler defects, a surviving MSBuild `.binlog`, or a plugin missing
-  from `/skills`; also use for C# semantics when no narrower specialist exists, including
-  "do I need another specialist?" questions. DO NOT USE FOR: requests that already name the exact
+  marketplace plugin. 中文触发:C#/.NET 问题路由、该用哪个技能或插件、找不到对口专家。 USE FOR: "which specialist should own this" or "how do I add the skill"
+  requests involving ASP.NET Core endpoints, Blazor, MAUI binding, Windows Forms specialist
+  selection or installation, EF Core queries, test framework migration (NUnit, xUnit, MSTest),
+  framework migration, runtime CPU/allocation evidence, file-based C#, editor/compiler defects,
+  a surviving MSBuild `.binlog`, or a plugin missing from `/skills`; also use for C# semantics
+  when no narrower specialist exists, including "do I need another specialist?" questions. DO NOT USE FOR: requests that already name the exact
   installed specialist to invoke, or work unrelated to C# or .NET.
 license: MIT
 ---
@@ -156,7 +155,7 @@ The most specific noun is not always the owner. Route by the decision that deter
 |---|---|
 | "Make this faster" | Build duration -> build-performance skill; SQL/query shape -> data skill; process CPU/memory -> diagnostics; isolated code comparison -> microbenchmarking/vectorization |
 | "Fix the API" | HTTP pipeline/endpoint -> ASP.NET Core; public type contract -> C# fallback; JSON version behavior -> serialization specialist |
-| "Upgrade the tests" | Framework version change -> exact migration skill; failing execution -> run-tests/platform skill; quality review -> analysis skill |
+| "Upgrade the tests" | Framework or platform migration -> exact migration skill; runner or platform diagnosis -> `dotnet-test-runner`; test edits -> `test-authoring`; read-only quality review -> `test-review`; revision-bound detection proof -> `test-evidence` |
 | "Fix nullability" | Project-wide nullable adoption -> migration skill; one incorrect flow/contract -> C# fallback; generated framework binding -> owning framework skill |
 | "Add authentication" | Framework-specific application auth -> owning framework skill; token parsing primitive -> C# fallback |
 

@@ -1,6 +1,6 @@
 ---
 name: build-perf-baseline
-description: "Establish MSBuild/.NET build performance baselines before optimizing. USE FOR: slow builds with no known cause; cold, warm, incremental or no-op measurements; before/after comparisons; CI output caching; static graph, artifacts output, dependency graph trimming. Start here before build-perf-diagnostics, incremental-build, or build-parallelism. 中文触发:构建慢、建立性能基线、冷/热/增量/空转测量。 DO NOT USE FOR: repeated-restore fixes (eliminate-redundant-restores), measured target/task/analyzer bottlenecks (build-perf-diagnostics), non-MSBuild builds."
+description: "Establish MSBuild/.NET baselines before optimizing. USE FOR: unranked slow builds; cold/warm/incremental/no-op measurements; before/after comparisons; CI caching; static graph, artifacts output, dependency graph trimming. 中文触发:构建慢、建立性能基线、冷/热/增量/空转测量。 DO NOT USE FOR: measured bottlenecks (build-perf-diagnostics), known repeated restores (eliminate-redundant-restores), within-build duplicate calls (find-repeated-work-within-one-build), non-MSBuild builds."
 license: MIT
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: incremental-build
-description: "Optimize MSBuild incremental builds. USE FOR: builds slower on subsequent runs, 'nothing changed but it rebuilds anyway', diagnosing why targets re-execute, fixing broken no-op builds. Covers 8 causes: missing Inputs/Outputs, volatile properties in output paths, file writes outside tracked Outputs, missing FileWrites registration, glob changes, FUTDC issues. Diagnostic: 'Building target completely' vs 'Skipping target' in binlog. 中文触发:增量构建失效、没改东西却重新编译、up-to-date 不生效。 DO NOT USE FOR: first-time build slowness (build-perf-baseline), parallelism (build-parallelism), evaluation slowness (eval-performance), non-MSBuild systems."
+description: "Fix MSBuild incremental/no-op builds: 'nothing changed but it rebuilds anyway'. USE FOR: targets re-executing on subsequent builds, missing Inputs/Outputs or FileWrites, volatile output paths, untracked writes, glob changes, Visual Studio Fast Up-to-Date Check (FUTDC); 'Building target completely' vs 'Skipping target' in binlog. 中文触发:增量构建失效、没改东西却重新编译、up-to-date 不生效。 DO NOT USE FOR: within-build duplicates (find-repeated-work-within-one-build), first-build slowness (build-perf-baseline), parallelism (build-parallelism), slow evaluation (eval-performance), non-MSBuild systems."
 license: MIT
 ---
 
