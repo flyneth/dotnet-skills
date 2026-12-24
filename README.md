@@ -1,18 +1,5 @@
 # .NET Agent Skills
 
-English | [中文](README.zh-CN.md)
-
-> [!NOTE]
-> **Fork notice:** This repository is a fork of the official
-> [dotnet/skills](https://github.com/dotnet/skills) repository. All skills,
-> plugins, and tooling are Copyright © the .NET Team at Microsoft, licensed
-> under the [MIT license](LICENSE). The only change made in this fork is a
-> DeepSeek Harness (DSH) packaging layer so the full catalog can be installed
-> as a DSH plugin — see the [DSH section](#deepseek-harness-dsh) below. In the other install
-> methods below, replace `dotnet/skills` with `flyneth/dotnet-skills` to install this fork's
-> version. Everything else is unchanged
-> upstream content.
-
 [![Dashboard](https://github.com/dotnet/skills/actions/workflows/pages/pages-build-deployment/badge.svg)](https://dotnet.github.io/skills/)
 
 This repository contains the .NET team's curated set of portable skills and host-specific custom
@@ -50,7 +37,7 @@ Plugin support is component-specific:
 | [dotnet-test](plugins/dotnet-test/) | Skills for running, generating, analyzing, and improving .NET tests: test execution, filtering, platform detection, coverage, testability, and MSTest workflows. |
 | [dotnet-test-migration](plugins/dotnet-test-migration/) | Skills and a GitHub Copilot orchestrator agent for migrating .NET test frameworks and platforms: MSTest and xUnit version upgrades, xUnit-to-MSTest conversion, and VSTest to Microsoft.Testing.Platform. |
 | [dotnet-aspnetcore](plugins/dotnet-aspnetcore/) | ASP.NET Core web development skills including middleware, endpoints, real-time communication, and API patterns. |
-| [dotnet-blazor](plugins/dotnet-blazor/) | Skills for Blazor development: component authoring, interactivity, and web application patterns. |
+| [dotnet-blazor](plugins/dotnet-blazor/) | Skills for Blazor development: component authoring, interactivity, Aspire integration, and web application patterns. |
 | [dotnet-winforms](plugins/dotnet-winforms/) | Skills for Windows Forms development: project setup, UI design, data binding, accessibility, and modern .NET practices. |
 | [dotnet11](plugins/dotnet11/) | Skills for new .NET 11 APIs and language features. |
 
@@ -61,47 +48,7 @@ Reusable GitHub Agentic Workflows are published under
 `gh aw add-wizard dotnet/skills/agentic-workflows@main`, or install an individual
 package using the command in its README.
 
-## DeepSeek Harness (DSH)
-
-This fork ships an official-spec
-[DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/) bundle at the repository
-root — `package.json` declares `dsh.bundle`, `cordis.patch.yml` mounts the entry, and `index.mjs`
-bridges the skill packs onto `ctx.skills` — packaging all 17 plugins, 106 .NET skills in total,
-as one installable DSH bundle.
-
-**Option 1 · npm (recommended)**
-
-```sh
-dsh plugin --profile <name> add dotnet-skills
-```
-
-`<name>` is the target profile; for the default web profile use `--profile web`:
-
-```sh
-dsh plugin --profile web add dotnet-skills
-```
-
-**Option 2 · dsh-market (one-click, once listed)**
-
-Once listed in the [dsh-market](https://github.com/dsh-market/dsh-market) catalog: open the plugin
-market in the web UI, search `dotnet-skills`, and install with one click.
-
-**Option 3 · from this repository (no npm)**
-
-```sh
-dsh plugin --profile <name> add github:flyneth/dotnet-skills
-```
-
-Same profile rule applies — `--profile web` for the default web profile.
-
-- After installation, all skills are available in every profile that lists the bundle.
-- Compatibility: `"engines": { "dsh": ">=0.2.0-rc.2" }`.
-- Skills are read straight from `plugins/<plugin>/skills/<skill>/SKILL.md` at load time — no snapshot, so upstream updates flow through automatically.
-
-<details>
-<summary><b>Other host installation methods (inherited from upstream: Copilot CLI / Claude Code / VS Code / Cursor / Codex CLI)</b></summary>
-
-Replace `dotnet/skills` with `flyneth/dotnet-skills` in the commands below to install this fork's version.
+## Installation
 
 ### 🚀 Plugins - Copilot CLI / Claude Code
 
@@ -198,7 +145,13 @@ You can also install individual skills using the `skill-installer` CLI with the 
 $ skill-installer install https://github.com/dotnet/skills/tree/main/plugins/<plugin>/skills/<skill-name>
 ```
 
-</details>
+## Microsoft Learn MCP Server
+
+Use the optional [Microsoft Learn MCP Server](https://learn.microsoft.com/en-us/training/support/mcp)
+for current Microsoft documentation and code samples. Follow the official
+[client-specific installation instructions](https://github.com/MicrosoftDocs/mcp#-installation--getting-started)
+to configure it in VSCode, GitHub Copilot CLI, Claude Code, Visual Studio,
+Cursor, Codex, or another supported client.
 
 ## Contributing
 

@@ -1,6 +1,6 @@
 ---
 name: build-perf-diagnostics
-description: "Diagnose MSBuild bottlenecks from binlog timelines and Target/Task Performance Summaries after build-perf-baseline measurements. USE FOR: unknown slowness, RAR >5s, analyzers >30% of Csc, one target >50% of build time, node utilization <80%, excessive Copy, restore overhead. 中文触发:定位构建瓶颈、binlog 时间线、Target/Task 耗时分析。 DO NOT USE FOR: repeated-restore fixes (eliminate-redundant-restores), baselines (build-perf-baseline), incremental rebuilds (incremental-build), parallelism (build-parallelism), non-MSBuild builds."
+description: "Diagnose MSBuild bottlenecks from binlog timelines and Target/Task Performance Summaries after baseline measurements. USE FOR: unknown build slowness, RAR >5s, analyzers >30% of Csc, a target >50% of build, node utilization below 80%, excessive Copy, restore overhead. 中文触发:定位构建瓶颈、binlog 时间线、Target/Task 耗时分析。 DO NOT USE FOR: within-build duplicates (find-repeated-work-within-one-build), known repeated restores (eliminate-redundant-restores), initial baselines (build-perf-baseline), incremental rebuilds (incremental-build), parallelism tuning (build-parallelism), non-MSBuild builds."
 license: MIT
 ---
 

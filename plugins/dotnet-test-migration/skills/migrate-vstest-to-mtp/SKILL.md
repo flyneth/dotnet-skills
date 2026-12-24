@@ -1,15 +1,18 @@
 ---
 name: migrate-vstest-to-mtp
 description: >
-  Use this skill before answering, planning, or editing whenever .NET tests or CI are switching
-  from VSTest to Microsoft.Testing.Platform (MTP), or an MTP migration behaves differently.
-  中文触发:VSTest 切换到 Microsoft.Testing.Platform、MTP 迁移。 Triggers include "switch from VSTest";
+  Use this skill before answering, planning, or editing whenever .NET tests or
+  CI are switching from VSTest to Microsoft.Testing.Platform (MTP), or an MTP
+  migration behaves differently. 中文触发:VSTest 切换到 Microsoft.Testing.Platform、MTP 迁移。 Triggers include "switch from VSTest";
   MSTest/NUnit/xUnit MTP enablement; OutputType=Exe only for test projects in
-  Directory.Build.props; EnableMSTestRunner, EnableNUnitRunner, UseMicrosoftTestingPlatformRunner,
-  or YTest.MTP.XUnit2; .NET 10 global.json test.runner and TestingPlatformDotnetTestSupport;
-  translating VSTest filters, logger, coverage, blame, or dump arguments; replacing VSTest@3; and
-  exit code 8 or zero tests. Also use for xUnit v3 MTP filters during a v2-to-v3 upgrade. Do not
-  use for framework conversion, TFM, UWP, or WinUI.
+  Directory.Build.props; EnableMSTestRunner, EnableNUnitRunner,
+  UseMicrosoftTestingPlatformRunner, or YTest.MTP.XUnit2; .NET 10 global.json
+  test.runner and TestingPlatformDotnetTestSupport; translating VSTest
+  filters, logger, coverage, blame, or dump arguments; replacing VSTest@3;
+  and exit code 8 or zero tests. Also use for xUnit v3 MTP filters during a
+  v2-to-v3 upgrade. Do not use for framework conversion, TFM, UWP, or WinUI,
+  or for moving .runsettings content into testconfig.json (use
+  migrate-runsettings-to-testconfig).
 license: MIT
 ---
 
@@ -71,7 +74,7 @@ available there, such as `MSBuildProjectName`.
 
 ### Step 1: Assess the solution
 
-1. Identify the test framework for each test project -- see the `platform-detection` skill for the package-to-framework mapping. Key indicators:
+1. Identify the test framework for each test project. For ambiguous signals, use `dotnet-test-runner` and its `references/platform-detection.md`. Key indicators:
    - **MSTest**: References `MSTest` or `MSTest.TestAdapter`, or uses `MSTest.Sdk` (with `<IsTestApplication>` not set to `false`). Note: `MSTest.TestFramework` alone is a library dependency, not a test project.
    - **NUnit**: References `NUnit3TestAdapter`
    - **xUnit.net**: References `xunit` and `xunit.runner.visualstudio`
@@ -406,8 +409,8 @@ Once migration is complete and verified, remove packages that are only needed fo
 
 ## Next Steps
 
-- Use `run-tests` for running tests on the new MTP platform
-- Use `mtp-hot-reload` for iterative test fixing with hot reload on MTP
+- Use `dotnet-test-runner` if the one-shot validation command or options on MTP are unclear.
+- For an explicit MTP console hot-reload request, use the same skill and its `references/mtp-hot-reload.md`.
 
 ## More Info
 

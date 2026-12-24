@@ -1,6 +1,6 @@
 ---
 name: check-bin-obj-clash
-description: "Detect MSBuild projects with conflicting OutputPath or IntermediateOutputPath. 中文触发:构建报“无法创建已存在的文件”、OutputPath 冲突、bin/obj 冲突。 USE FOR: 'Cannot create a file when that file already exists', 'The process cannot access the file because it is being used by another process', intermittent failures that succeed on retry, or missing/overwritten outputs in multi-project/multi-targeting builds where bin/obj (or project.assets.json) collide. Causes: shared OutputPath, missing AppendTargetFrameworkToOutputPath, extra global properties, SetTargetFramework on a ProjectReference. DO NOT USE FOR: OS-level locking unrelated to MSBuild, single-project single-TFM builds, non-MSBuild systems."
+description: "Find OutputPath/IntermediateOutputPath collisions between distinct projects or required property/TFM variants. 中文触发:构建报“无法创建已存在的文件”、OutputPath 冲突、bin/obj 冲突。 USE FOR: missing/overwritten bin/obj or project.assets.json, parallel 'Cannot create a file when that file already exists' or 'file is being used by another process', shared paths, missing AppendTargetFrameworkToOutputPath, PublishReadyToRun, SetTargetFramework on single-target references. DO NOT USE FOR: duplicates or invariant-generation races (find-repeated-work-within-one-build), OS locking, single-instance builds, non-MSBuild systems."
 license: MIT
 ---
 

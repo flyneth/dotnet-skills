@@ -1,6 +1,6 @@
 ---
 name: build-parallelism
-description: "Analyze an MSBuild solution, solution filter, or Build.proj that schedules multiple projects. USE FOR: idle worker nodes, `-m` that does not scale, a serial ProjectReference critical path, graph builds, or an MSBuild task that builds a Projects list. Requires two or more project files whose scheduling or throughput is in question. 中文触发:MSBuild 并行构建没效果、-m 不并行、worker 空闲。 DO NOT USE for non-MSBuild systems."
+description: "Analyze MSBuild scheduling across at least two distinct projects in a solution/filter/Build.proj. USE FOR: measured idle workers, -m not scaling, serial ProjectReference critical paths, graph builds, MSBuild Projects-list scheduling. 中文触发:MSBuild 并行构建没效果、-m 不并行、worker 空闲。 DO NOT USE FOR: duplicate executions or invariant-generation races (find-repeated-work-within-one-build), non-MSBuild systems."
 license: MIT
 ---
 
