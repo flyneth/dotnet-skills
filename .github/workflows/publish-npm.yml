@@ -137,16 +137,48 @@ jobs:
           npm init --yes >/dev/null
           npm install --no-audit --no-fund --ignore-scripts "./$TARBALL" >/dev/null
           cat > smoke.mjs <<'SMOKE'
-          import { apply } from 'dotnet-skills'
+          import { existsSync, readFileSync } from 'node:fs'
+          import { createRequire } from 'node:module'
+          import { dirname, join } from 'node:path'
+          import { apply, Config } from 'dotnet-skills'
+
+          const config = Config({})
+          if (config.catalogDescriptionMaxLength.get() !== 500 || config.compactCatalog.get() !== true
+            || config.enabledPlugins.get().length !== 0 || config.excludedSkills.get().length !== 0) {
+            throw new Error('default config does not match the documented values')
+          }
+          let rejectedInvalidLimit = false
+          try { Config({ catalogDescriptionMaxLength: 59 }) } catch { rejectedInvalidLimit = true }
+          if (!rejectedInvalidLimit) throw new Error('catalogDescriptionMaxLength below 60 was accepted')
+
+          const require = createRequire(import.meta.url)
+          const manifestPath = require.resolve('dotnet-skills/package.json')
+          const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'))
+          if (manifest.dsh?.client?.platform !== 'web' || manifest.exports?.['./client'] !== './client/index.js') {
+            throw new Error('installed package does not advertise its Web client entry')
+          }
+          for (const relative of ['client/index.js', 'lib/compact-description.mjs']) {
+            if (!existsSync(join(dirname(manifestPath), relative))) {
+              throw new Error(`installed package is missing ${relative}`)
+            }
+          }
 
           let provider
-          apply({ skills: { registerProvider: factory => { provider = factory() } } })
+          apply({ skills: { registerProvider: factory => { provider = factory() } } }, config)
           const listed = await provider.list()
           const expected = Number(process.env.EXPECTED)
           if (listed.length !== expected) {
             throw new Error(`installed package registers ${listed.length} skills, repository ships ${expected}`)
           }
-          console.log(`Installed package registers ${listed.length} skills.`)
+          if (listed.some(skill => skill.description.length > 500)) {
+            throw new Error('catalog description exceeds the host default 500-character cap')
+          }
+          const sample = listed.find(skill => skill.name === 'test-authoring') ?? listed[0]
+          const full = await provider.get({ name: sample.name, locator: sample.locator })
+          if (!full || typeof full.description !== 'string' || full.description.length <= sample.description.length) {
+            throw new Error('get() did not return the full upstream description')
+          }
+          console.log(`Installed package registers ${listed.length} skills and ships the Web configuration page.`)
           SMOKE
           EXPECTED="$EXPECTED" node smoke.mjs
 

@@ -1,21 +1,29 @@
 {
   "name": "dotnet-skills",
-  "version": "0.2.6",
+  "version": "0.3.0",
   "description": "A fork of Microsoft's official .NET/C# skills for AI coding agents, additionally packaged as a DeepSeek Harness plugin — covering development, testing, diagnostics, migration, and AI integration.",
   "icon": "./icon.svg",
   "main": "./index.mjs",
   "exports": {
     ".": "./index.mjs",
+    "./client": "./client/index.js",
     "./package.json": "./package.json",
-    "./locale/*": "./locale/*"
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
   },
   "files": [
     "icon.svg",
     "index.mjs",
     "cordis.patch.yml",
+    "lib/",
+    "client/",
     "locale/",
+    "docs/",
     "plugins/"
   ],
+  "scripts": {
+    "test": "node --test --test-isolation=none test/*.test.mjs"
+  },
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -34,11 +42,15 @@
     "dsh": ">=0.2.0-rc.2"
   },
   "dependencies": {
+    "@deepseek-ai/schemastery": "3.20.2-alpha.3",
     "yaml": "^2.4.2"
   },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
     }
   }
 }

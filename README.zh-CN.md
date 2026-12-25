@@ -60,7 +60,7 @@
 本 fork 在仓库根目录提供一个符合官方规范的
 [DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/) bundle——`package.json`
 声明 `dsh.bundle`，`cordis.patch.yml` 挂载入口，`index.mjs` 把技能包桥接到 `ctx.skills`——
-把全部 17 个插件、共 106 个 .NET skills 打包为一个可安装的 DSH 组合包。
+把全部 16 个插件、共 90 个 .NET skills 打包为一个可安装的 DSH 组合包。
 
 **方式一 · npm（推荐）**
 
@@ -90,6 +90,48 @@ profile 规则相同——默认 Web 配置使用 `--profile web`。
 - 安装后，所有列出该 bundle 的 profile 中全部 skills 均可用；
 - 兼容性声明：`"engines": { "dsh": ">=0.2.0-rc.2" }`；
 - 技能在加载时直接从 `plugins/<插件>/skills/<技能>/SKILL.md` 读取——无需快照，上游更新自动生效。
+
+**配置技能目录（Web 配置页或 YAML）**
+
+在 Web UI 打开「插件」页 → `dotnet-skills` →「设置」，可以直接修改下列字段并保存；
+字段以 Schemastery 易失配置注册，保存后 `dotnet-skills` 的目录实时重载，无需重启。
+也可以继续在 profile 的 `cordis.patch.yml` 中覆盖同一份配置：
+
+```yaml
+- id: dotnet-skills
+  config:
+    enabledPlugins: [dotnet-test, dotnet-msbuild, dotnet-diag]
+    excludedSkills: [dotnet-test-runner]
+    compactCatalog: true
+    catalogDescriptionMaxLength: 500
+    learnMcp: false # 可选：设为 true 启用 Microsoft Learn MCP
+```
+
+| 字段 | 默认值 | 说明 |
+|---|---|---|
+| `enabledPlugins` | `[]`（全部） | 只加载列出的插件目录名 |
+| `excludedSkills` | `[]` | 精确技能名，目录与按名加载均排除 |
+| `compactCatalog` | `true` | 压缩超过上限的目录描述；`get()` 仍返回上游完整描述与正文 |
+| `catalogDescriptionMaxLength` | `500` | 目录描述长度上限（整数 ≥60）；与宿主 `tool-skill` 默认上限一致 |
+| `learnMcp` | `false` | 可选把 Microsoft 官方托管 Learn MCP 服务器注册为 `microsoft-learn` |
+
+目录默认启用紧凑摘要：只有超过 500 字符的描述才会压缩；优先保留引导句、主要
+`USE FOR` / `ALWAYS USE` 正向路由与全部 `DO NOT USE` 等排除边界，再在逗号、分号、
+冒号等完整片段边界分配余量。所有路由标记都会保留，输出不会从子句中间截断再加 `…`，
+也不拆开括号或引号示例。`get()` 始终返回上游完整描述与正文。
+
+宿主 `tool-skill` 也支持 `excludedSkills` 与 `catalogDescriptionMaxLength`（默认 500），
+可在同一个 patch 中按 `id: tool-skill` 覆盖。`enabledPlugins` 填了不存在的目录名时，
+加载会报错并列出可用插件；缺省/空数组表示全部加载。详细用法见
+[docs/DETAIL.zh.md](docs/DETAIL.zh.md)。
+
+如需查询最新 Microsoft 官方文档和代码示例，可在同一设置页勾选 **Microsoft Learn MCP**
+（或设置 `learnMcp: true`）。它**默认关闭**；开启后，插件把 Microsoft 官方开发者文档托管地址
+`https://learn.microsoft.com/api/mcp` 注册为 `microsoft-learn`，以 streamable HTTP 提供
+`mcp__microsoft-learn__*` 工具，无需另填 MCP 配置或登录，保存开关即可实时更新注册。该功能需要
+提供 MCP 管理器与系统提示服务的 DSH 运行时（当前 Web profile 已具备）；缺少这些服务时，开关保持
+无害，技能目录仍可使用。关闭开关会撤销服务器注册及其模型指引。详情见
+[使用指南](docs/DETAIL.zh.md)中的[设置页截图](docs/assets/dotnet-skills-settings-zh.png)。
 
 <details>
 <summary><b>其他宿主安装方式（继承自上游：Copilot CLI / Claude Code / VS Code / Cursor / Codex CLI）</b></summary>
@@ -191,6 +233,13 @@ $ skill-installer install https://github.com/dotnet/skills/tree/main/plugins/<pl
 ```
 
 </details>
+
+## Microsoft Learn MCP 服务器
+
+可使用可选的 [Microsoft Learn MCP Server](https://learn.microsoft.com/en-us/training/support/mcp)
+获取最新的 Microsoft 文档和代码示例。请按照官方的
+[针对不同客户端的安装说明](https://github.com/MicrosoftDocs/mcp#-installation--getting-started)，
+在 VS Code、GitHub Copilot CLI、Claude Code、Visual Studio、Cursor、Codex 或其他受支持的客户端中配置。
 
 ## 参与贡献
 
