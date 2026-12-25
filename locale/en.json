@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": ".NET/C# Skills",
-    "description": "A fork of Microsoft's official .NET/C# skills for AI coding agents, additionally packaged as a DeepSeek Harness plugin — covering development, testing, diagnostics, migration, and AI integration."
+    "description": "90 .NET/C# skills from 16 plugin packs for DeepSeek Harness: development, testing, diagnostics, migration, and AI integration. Use /<skill-name> or let the model activate skills from the catalog; configure enabledPlugins, excludedSkills, compactCatalog, catalogDescriptionMaxLength, and the optional Microsoft Learn MCP switch on the dotnet-skills Settings page (or in cordis.patch.yml).",
+    "detail": "docs/DETAIL.md"
   }
 }

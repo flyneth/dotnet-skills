@@ -449,3 +449,7 @@ eval-results/
 
 # Local design plan kept out of the PR
 docs/design/pr-triage-workflows-plan.md
+
+# Local dependency staging for sandboxed test runs
+.deps/
+.npm-cache-tmp/

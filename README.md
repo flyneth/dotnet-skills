@@ -1,5 +1,15 @@
 # .NET Agent Skills
 
+English | [中文](README.zh-CN.md)
+
+> [!NOTE]
+> **Fork notice:** This repository is a fork of the official [dotnet/skills](https://github.com/dotnet/skills)
+> repository. All skills, plugins, and tools remain copyright © .NET Team at Microsoft and are
+> licensed under the [MIT License](LICENSE). The only change in this fork is an added DeepSeek
+> Harness (DSH) packaging layer so the full skill catalog can be installed as a DSH plugin—see the
+> [DSH section](#deepseek-harness-dsh) below. For the other installation methods below, replace
+> `dotnet/skills` with `flyneth/dotnet-skills` to install this fork. All other content matches upstream.
+
 [![Dashboard](https://github.com/dotnet/skills/actions/workflows/pages/pages-build-deployment/badge.svg)](https://dotnet.github.io/skills/)
 
 This repository contains the .NET team's curated set of portable skills and host-specific custom
@@ -48,7 +58,97 @@ Reusable GitHub Agentic Workflows are published under
 `gh aw add-wizard dotnet/skills/agentic-workflows@main`, or install an individual
 package using the command in its README.
 
+## DeepSeek Harness (DSH)
+
+This fork provides an official-specification
+[DeepSeek Harness](https://deepseek-harness.github.io/deepseek-harness/) bundle at the repository
+root: `package.json` declares `dsh.bundle`, `cordis.patch.yml` mounts the entry point, and
+`index.mjs` bridges the skill packages to `ctx.skills`. The bundle packages all 16 plugins
+(90 .NET skills) as one installable DSH bundle.
+
+**Option 1 · npm (recommended)**
+
+```sh
+dsh plugin --profile <name> add dotnet-skills
+```
+
+`<name>` is the target profile name; the default Web profile uses `--profile web`:
+
+```sh
+dsh plugin --profile web add dotnet-skills
+```
+
+**Option 2 · dsh-market (one-click install once listed)**
+
+Once listed in the [dsh-market](https://github.com/dsh-market/dsh-market) catalog, open the plugin
+market in the Web UI, search for `dotnet-skills`, and install it with one click.
+
+**Option 3 · install directly from this repository (without npm)**
+
+```sh
+dsh plugin --profile <name> add github:flyneth/dotnet-skills
+```
+
+The same profile rules apply: use `--profile web` for the default Web profile.
+
+- After installation, all skills are available in every profile that lists this bundle;
+- Compatibility declaration: `"engines": { "dsh": ">=0.2.0-rc.2" }`;
+- Skills are read directly from `plugins/<plugin>/skills/<skill>/SKILL.md` at load time—no snapshot is
+  needed, so upstream updates take effect automatically.
+
+**Configure the skill catalog (Web settings page or YAML)**
+
+In the Web UI, open Plugins → `dotnet-skills` → Settings to edit and save these fields directly.
+The fields are registered as Schemastery volatile config; saving reloads the `dotnet-skills`
+catalog in place without a restart. You can also continue to override the same config in your
+profile's `cordis.patch.yml`:
+
+```yaml
+- id: dotnet-skills
+  config:
+    enabledPlugins: [dotnet-test, dotnet-msbuild, dotnet-diag]
+    excludedSkills: [dotnet-test-runner]
+    compactCatalog: true
+    catalogDescriptionMaxLength: 500
+    learnMcp: false # optional: set true to enable Microsoft Learn MCP
+```
+
+| Field | Default | Meaning |
+|---|---|---|
+| `enabledPlugins` | `[]` (all) | Only load the listed plugin directory names |
+| `excludedSkills` | `[]` | Exact skill names omitted from both the catalog and named loads |
+| `compactCatalog` | `true` | Shorten catalog descriptions over the limit; `get()` still returns the full upstream description and body |
+| `catalogDescriptionMaxLength` | `500` | Per-skill catalog description cap (integer ≥60), matching the host `tool-skill` default |
+| `learnMcp` | `false` | Optionally register Microsoft's hosted Learn MCP server as `microsoft-learn` |
+
+The catalog uses compact summaries by default: only descriptions longer than 500 characters are
+shortened. It preserves the intro, primary `USE FOR` / `ALWAYS USE` positive routing, every
+`DO NOT USE` exclusion boundary, and other routing hints first, then allocates the remaining
+budget across complete comma, semicolon, and colon fragments. Every routing marker is preserved:
+output is never cut mid-clause with an appended `…`, and parenthesized or quoted examples are
+never split. `get()` always returns the full upstream description and body.
+
+The host `tool-skill` also supports `excludedSkills` and `catalogDescriptionMaxLength` (default
+500), and can be overridden under `id: tool-skill` in the same patch. If `enabledPlugins`
+contains an unknown directory name, loading fails with a clear error listing the available
+plugins; omitting it or using an empty array loads all plugins. See
+[docs/DETAIL.md](docs/DETAIL.md) for detailed usage.
+
+For current Microsoft documentation and samples, tick **Microsoft Learn MCP** in the same Settings
+page (or set `learnMcp: true`). It is **off by default**; when enabled, the plugin registers the
+official hosted `https://learn.microsoft.com/api/mcp` server as `microsoft-learn`, exposing its
+tools as `mcp__microsoft-learn__*` without separate MCP configuration or sign-in. Saving the switch
+updates registration live. This requires a DSH runtime with the MCP manager and system-prompt
+services (current Web profiles include them); without them the switch is harmless and the skill
+catalog still works. Disabling the switch withdraws the registration. The guide includes a
+[settings screenshot](docs/assets/dotnet-skills-settings-en.png).
+
 ## Installation
+
+<details>
+<summary>Other host installation methods (inherited from upstream: Copilot CLI / Claude Code / VS Code / Cursor / Codex CLI)</summary>
+
+Replace `dotnet/skills` with `flyneth/dotnet-skills` in the commands below to install this fork.
 
 ### 🚀 Plugins - Copilot CLI / Claude Code
 
@@ -144,6 +244,8 @@ You can also install individual skills using the `skill-installer` CLI with the 
 ```bash
 $ skill-installer install https://github.com/dotnet/skills/tree/main/plugins/<plugin>/skills/<skill-name>
 ```
+
+</details>
 
 ## Microsoft Learn MCP Server
 

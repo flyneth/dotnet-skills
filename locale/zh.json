@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": ".NET/C# 技能",
-    "description": "Microsoft 官方 .NET/C# 技能的分支，额外打包为 DeepSeek Harness 插件 — 涵盖开发、测试、诊断、迁移和 AI 集成。"
+    "description": "面向 DeepSeek Harness 的 16 个插件包、90 个 .NET/C# 技能，涵盖开发、测试、诊断、迁移和 AI 集成。用 /<技能名> 显式调用，或由模型按目录自动匹配；可在 dotnet-skills 设置页（或 cordis.patch.yml 中）配置 enabledPlugins、excludedSkills、compactCatalog、catalogDescriptionMaxLength，并可按需开启 Microsoft Learn MCP。",
+    "detail": "docs/DETAIL.zh.md"
   }
 }
