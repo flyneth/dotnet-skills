@@ -134,7 +134,7 @@ profile 规则相同——默认 Web 配置使用 `--profile web`。
 [使用指南](docs/DETAIL.zh.md)中的[设置页截图](docs/assets/dotnet-skills-settings-zh.png)。
 
 <details>
-<summary><b>其他宿主安装方式（继承自上游：Copilot CLI / Claude Code / VS Code / Cursor / Codex CLI）</b></summary>
+<summary>其他宿主安装方式（继承自上游：Copilot CLI / Claude Code / VS Code / Cursor / Codex CLI）</summary>
 
 下方命令中的 `dotnet/skills` 替换为 `flyneth/dotnet-skills` 即可安装本 fork 版本。
 

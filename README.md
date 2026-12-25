@@ -146,7 +146,7 @@ catalog still works. Disabling the switch withdraws the registration. The guide 
 ## Installation
 
 <details>
-<summary><b>Other host installation methods (inherited from upstream: Copilot CLI / Claude Code / VS Code / Cursor / Codex CLI)</b></summary>
+<summary>Other host installation methods (inherited from upstream: Copilot CLI / Claude Code / VS Code / Cursor / Codex CLI)</summary>
 
 Replace `dotnet/skills` with `flyneth/dotnet-skills` in the commands below to install this fork.
 
